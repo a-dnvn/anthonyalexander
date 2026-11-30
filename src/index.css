@@ -1,0 +1,30 @@
+@layer theme, base, components, utilities;
+
+/* Keep browser defaults by omitting Tailwind's Preflight reset. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@font-face {
+  font-family: "Neue Haas Grotesk Text";
+  src: url("./assets/fonts/NeueHaasGrotText-55Roman-Trial.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Neue Haas Grotesk Text", Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: #000000;
+  font-family: var(--font-sans);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
