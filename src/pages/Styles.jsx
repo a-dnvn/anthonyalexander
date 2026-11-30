@@ -1,3 +1,4 @@
+import { useCallback, useState } from 'react'
 import drom from '../assets/naive/drom.jpeg'
 import tiger from '../assets/naive/tiger.jpeg'
 import openSet from '../assets/naive/open-set.jpeg'
@@ -9,13 +10,13 @@ import useScrollYaw from '../hooks/useScrollYaw'
 import ImageModal from '../components/ImageModal'
 
 const images = [
-  { src: drom, alt: 'Dröm poster with colorful hand-drawn furniture characters' },
-  { src: tiger, alt: 'Tiger poster with a rough orange and black painted face' },
-  { src: openSet, alt: 'Open Set summer school poster with blue hand-drawn lettering' },
-  { src: nacht, alt: 'Yellow Nacht music poster with a scribbled horse' },
-  { src: kinderKultur, alt: 'Kinder Kultur Monat poster with playful colorful creatures' },
-  { src: acneStudios, alt: 'Acne Studios invitation with a pink pastel bow' },
-  { src: childishGrotesque, alt: 'Childish Grotesque poster with multicolored doodles' },
+  { src: drom, width: 736, height: 1054, alt: 'Dröm poster with colorful hand-drawn furniture characters' },
+  { src: tiger, width: 736, height: 1015, alt: 'Tiger poster with a rough orange and black painted face' },
+  { src: openSet, width: 500, height: 707, alt: 'Open Set summer school poster with blue hand-drawn lettering' },
+  { src: nacht, width: 640, height: 905, alt: 'Yellow Nacht music poster with a scribbled horse' },
+  { src: kinderKultur, width: 566, height: 800, alt: 'Kinder Kultur Monat poster with playful colorful creatures' },
+  { src: acneStudios, width: 736, height: 921, alt: 'Acne Studios invitation with a pink pastel bow' },
+  { src: childishGrotesque, width: 626, height: 886, alt: 'Childish Grotesque poster with multicolored doodles' },
 ]
 
 export default function Styles() {
@@ -24,7 +25,7 @@ export default function Styles() {
   const dismissImage = useCallback(() => setSelectedImage(null), [])
 
   return (
-    <main className="min-h-dvh bg-[#f7f7f2] p-6 text-black md:p-12">
+    <main className="box-border min-h-dvh bg-[#f7f7f2] p-6 text-black md:p-12">
       <h1 className="m-0 text-3xl font-normal md:text-5xl">
         POPULAR DESIGN TRENDS OF 2026
       </h1>
@@ -44,7 +45,7 @@ export default function Styles() {
           className="-mx-6 -my-2 overflow-x-auto pb-4 md:-mx-12"
         >
           <div className="flex w-max gap-4 py-2 pl-6 md:pl-12">
-            {images.map(({ src, alt }) => (
+            {images.map(({ src, alt, width, height }, index) => (
               <button
                 key={src}
                 type="button"
@@ -58,6 +59,10 @@ export default function Styles() {
                 <img
                   src={src}
                   alt={alt}
+                  width={width}
+                  height={height}
+                  loading={index < 2 ? 'eager' : 'lazy'}
+                  decoding="async"
                   draggable={false}
                   className="block h-80 w-auto md:h-[440px]"
                 />
@@ -70,4 +75,3 @@ export default function Styles() {
     </main>
   )
 }
-import { useCallback, useState } from 'react'

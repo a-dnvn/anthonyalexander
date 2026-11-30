@@ -7,6 +7,7 @@ export default function ImageModal({ image, onDismiss }) {
   const dialogRef = useRef(null)
   const previewRef = useRef(null)
   const backdropRef = useRef(null)
+  const dismissRef = useRef(null)
   const closeAction = useRef(() => {})
 
   useLayoutEffect(() => {
@@ -28,7 +29,7 @@ export default function ImageModal({ image, onDismiss }) {
     root.style.overflow = 'hidden'
     body.style.overflow = 'hidden'
     dialog.showModal()
-    dialog.focus({ preventScroll: true })
+    dismissRef.current.focus({ preventScroll: true })
 
     let entrance
     let fade
@@ -117,9 +118,16 @@ export default function ImageModal({ image, onDismiss }) {
         ref={backdropRef}
         className="image-modal-backdrop"
         aria-hidden="true"
-        onClick={() => closeAction.current()}
       />
-      <img ref={previewRef} className="image-modal-preview" src={image.src} alt={image.alt} />
+      <button
+        ref={dismissRef}
+        type="button"
+        className="image-modal-dismiss"
+        aria-label="Close image preview"
+        onClick={() => closeAction.current()}
+      >
+        <img ref={previewRef} className="image-modal-preview" src={image.src} alt={image.alt} />
+      </button>
     </dialog>,
     document.body,
   )

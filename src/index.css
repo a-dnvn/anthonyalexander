@@ -84,6 +84,27 @@ textarea {
   transform: translate(-50%, -50%);
 }
 
+.image-modal-dismiss {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-out;
+}
+
+.image-modal-dismiss:focus-visible {
+  outline: none;
+}
+
+.image-modal-dismiss:focus-visible .image-modal-preview {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
 @media (min-width: 768px) {
   .image-modal-preview {
     max-width: calc(100% - 96px);
