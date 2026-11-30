@@ -2,9 +2,24 @@ import React from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import hero from './assets/hero.png'
+import Styles from './pages/Styles.jsx'
+
+const isStylesPage = window.location.pathname.toLowerCase().replace(/\/+$/, '') === '/styles'
+
+if (isStylesPage) {
+  if (window.location.pathname !== '/styles') {
+    window.history.replaceState(
+      window.history.state,
+      '',
+      `/styles${window.location.search}${window.location.hash}`,
+    )
+  }
+  document.title = 'POPULAR DESIGN TRENDS OF 2026 | Anthony Alexander'
+}
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
+    {isStylesPage ? <Styles /> : (
     <main className="relative h-dvh">
       <img
         src={hero}
@@ -18,5 +33,6 @@ createRoot(document.getElementById('root')).render(
         @ANTHONYALXNDER
       </a>
     </main>
+    )}
   </React.StrictMode>,
 )
