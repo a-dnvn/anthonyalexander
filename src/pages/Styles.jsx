@@ -7,6 +7,7 @@ import kinderKultur from '../assets/naive/kinder-kultur.jpeg'
 import acneStudios from '../assets/naive/acne-studios.jpeg'
 import childishGrotesque from '../assets/naive/childish-grotesque.jpeg'
 import useScrollYaw from '../hooks/useScrollYaw'
+import useGalleryFocusMode from '../hooks/useGalleryFocusMode'
 import ImageModal from '../components/ImageModal'
 
 const images = [
@@ -20,6 +21,7 @@ const images = [
 ]
 
 export default function Styles() {
+  useGalleryFocusMode()
   const galleryRef = useScrollYaw()
   const [selectedImage, setSelectedImage] = useState(null)
   const dismissImage = useCallback(() => setSelectedImage(null), [])
@@ -57,7 +59,7 @@ export default function Styles() {
                 key={src}
                 type="button"
                 aria-label={`Enlarge image: ${alt}`}
-                className="block shrink-0 cursor-zoom-in border-0 bg-transparent p-0 focus-visible:outline-offset-4"
+                className="gallery-image-button block shrink-0 cursor-zoom-in border-0 bg-transparent p-0"
                 onClick={event => {
                   const source = event.currentTarget.querySelector('img')
                   setSelectedImage({ src, alt, source, trigger: event.currentTarget, rect: source.getBoundingClientRect() })

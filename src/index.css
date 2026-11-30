@@ -104,11 +104,19 @@ textarea {
   cursor: zoom-out;
 }
 
-.image-modal-dismiss:focus-visible {
+.gallery-image-button,
+.image-modal,
+.image-modal-dismiss {
   outline: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.image-modal-dismiss:focus-visible .image-modal-preview {
+[data-gallery-input="keyboard"] .gallery-image-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+[data-gallery-input="keyboard"] .image-modal-dismiss:focus-visible .image-modal-preview {
   outline: 2px solid white;
   outline-offset: 4px;
 }
