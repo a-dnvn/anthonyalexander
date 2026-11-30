@@ -20,6 +20,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Nimbus Roman No9 L";
+  src: url("./assets/fonts/NimbusRomNo9L-RegIta.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
 @theme {
   --font-sans: "Neue Haas Grotesk Text", Arial, sans-serif;
   --font-serif: "Nimbus Roman No9 L", Georgia, serif;
