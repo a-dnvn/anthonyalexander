@@ -98,6 +98,14 @@ textarea {
   max-height: 100dvh;
   object-fit: contain;
   transform: translate(-50%, -50%);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  cursor: grab;
+}
+
+.image-modal-preview[data-dragging="true"] {
+  cursor: grabbing;
 }
 
 .image-modal-dismiss {
