@@ -1,9 +1,11 @@
 import { useLayoutEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
+import useImageShare from '../hooks/useImageShare'
 
 const ease = 'cubic-bezier(0.22, 1, 0.36, 1)'
 
 export default function ImageModal({ image, onDismiss }) {
+  const shareOrDownload = useImageShare(image.src)
   const dialogRef = useRef(null)
   const previewRef = useRef(null)
   const backdropRef = useRef(null)
@@ -234,6 +236,7 @@ export default function ImageModal({ image, onDismiss }) {
         ref={downloadRef}
         href={image.src}
         download={image.src.split('/').pop()?.split('?')[0]}
+        onClick={shareOrDownload}
         className="image-modal-download font-sans text-base leading-none text-white underline underline-offset-4 hover:italic"
       >
         download
