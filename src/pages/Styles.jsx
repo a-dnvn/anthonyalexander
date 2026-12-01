@@ -53,7 +53,7 @@ function TrendSection({ trend, number, onSelect }) {
   )
 }
 
-export default function Styles() {
+export default function Styles({ onHomeClick }) {
   useGalleryFocusMode()
   const [selectedImage, setSelectedImage] = useState(null)
   const dismissImage = useCallback(() => setSelectedImage(null), [])
@@ -62,6 +62,7 @@ export default function Styles() {
     <main className="box-border min-h-dvh bg-[#f7f7f2] p-6 text-black md:p-12">
       <Link
         to="/"
+        onClick={onHomeClick}
         className="mb-6 block w-fit font-sans text-base leading-none text-black underline underline-offset-4 hover:italic"
       >
         home
