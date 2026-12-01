@@ -30,8 +30,7 @@ export default function Styles() {
     <main className="box-border min-h-dvh bg-[#f7f7f2] p-6 text-black md:p-12">
       <a
         href="/"
-        style={{ fontSizeAdjust: '0.537' }}
-        className="mb-6 flex h-11 w-11 items-end font-sans text-base leading-none text-black underline underline-offset-4 hover:font-serif hover:italic"
+        className="mb-6 block w-fit font-sans text-base leading-none text-black underline underline-offset-4 hover:italic"
       >
         home
       </a>
