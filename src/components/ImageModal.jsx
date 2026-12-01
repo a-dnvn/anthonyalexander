@@ -8,12 +8,14 @@ export default function ImageModal({ image, onDismiss }) {
   const previewRef = useRef(null)
   const backdropRef = useRef(null)
   const dismissRef = useRef(null)
+  const downloadRef = useRef(null)
   const closeAction = useRef(() => {})
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current
     const preview = previewRef.current
     const backdrop = backdropRef.current
+    const download = downloadRef.current
     const source = image.source
     const sourceVisibility = source.style.visibility
     const root = document.documentElement
@@ -39,6 +41,11 @@ export default function ImageModal({ image, onDismiss }) {
     let drag = null
     let dragFrame = 0
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+    const positionDownload = () => {
+      download.style.right = `max(14px, env(safe-area-inset-right), ${(dialog.clientWidth - preview.offsetWidth) / 2}px)`
+      download.style.top = `${(dialog.clientHeight + preview.offsetHeight) / 2 + 12}px`
+    }
 
     const renderDrag = () => {
       dragFrame = 0
@@ -74,6 +81,10 @@ export default function ImageModal({ image, onDismiss }) {
         { transform: 'translate(-50%, -50%)' },
       ], { duration, easing: ease })
       fade = backdrop.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reducedMotion.matches ? 0 : 220 })
+      positionDownload()
+      entrance.finished.then(() => {
+        if (!disposed && !closing && !drag?.moved) download.style.visibility = 'visible'
+      }).catch(() => {})
     }
 
     closeAction.current = () => {
@@ -82,6 +93,7 @@ export default function ImageModal({ image, onDismiss }) {
       renderDrag()
       releaseDrag()
       closing = true
+      download.style.visibility = 'hidden'
       const currentTransform = getComputedStyle(preview).transform
       const currentOpacity = getComputedStyle(backdrop).opacity
       entrance?.cancel()
@@ -134,6 +146,7 @@ export default function ImageModal({ image, onDismiss }) {
         preview.style.willChange = 'transform'
         backdrop.style.willChange = 'opacity'
         preview.dataset.dragging = 'true'
+        download.style.visibility = 'hidden'
         drag.moved = true
       }
       if (!dragFrame) dragFrame = requestAnimationFrame(renderDrag)
@@ -152,7 +165,13 @@ export default function ImageModal({ image, onDismiss }) {
 
     const onResize = () => {
       if (drag?.moved) closeAction.current()
-      else if (!closing) entrance?.cancel()
+      else if (!closing) {
+        entrance?.cancel()
+        if (preview.naturalWidth) {
+          positionDownload()
+          download.style.visibility = 'visible'
+        }
+      }
     }
     preview.addEventListener('pointerdown', onPointerDown)
     preview.addEventListener('pointermove', onPointerMove)
@@ -211,6 +230,14 @@ export default function ImageModal({ image, onDismiss }) {
       >
         <img ref={previewRef} className="image-modal-preview" src={image.src} alt={image.alt} draggable={false} />
       </button>
+      <a
+        ref={downloadRef}
+        href={image.src}
+        download={image.src.split('/').pop()?.split('?')[0]}
+        className="image-modal-download font-sans text-base leading-none text-white underline underline-offset-4 hover:italic"
+      >
+        download
+      </a>
     </dialog>,
     document.body,
   )

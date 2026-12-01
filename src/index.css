@@ -95,7 +95,7 @@ textarea {
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: 100dvh;
+  max-height: calc(100dvh - 96px - env(safe-area-inset-bottom));
   object-fit: contain;
   transform: translate(-50%, -50%);
   touch-action: none;
@@ -106,6 +106,12 @@ textarea {
 
 .image-modal-preview[data-dragging="true"] {
   cursor: grabbing;
+}
+
+.image-modal-download {
+  position: absolute;
+  visibility: hidden;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .image-modal-dismiss {
