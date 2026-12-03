@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import useImageShare from '../hooks/useImageShare'
+import enableImageZoom from '../lib/imageZoom'
 
 const ease = 'cubic-bezier(0.22, 1, 0.36, 1)'
 
@@ -12,7 +13,7 @@ export default function ImageModal({ image, onDismiss }) {
   const dismissRef = useRef(null)
   const downloadRef = useRef(null)
   const closeAction = useRef(() => {})
-  const gestureRef = useRef({ x: 0, y: 0, moved: false })
+  const zoomRef = useRef(null)
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current
@@ -56,6 +57,14 @@ export default function ImageModal({ image, onDismiss }) {
       return `translate(-50%, -50%) translate(${dx}px, ${dy}px) scale(${rect.width / width}, ${rect.height / height})`
     }
 
+    const zoom = enableImageZoom(dismissRef.current, preview, {
+      onStart: () => entrance?.cancel(),
+      onScaleChange: scale => {
+        download.style.visibility = scale === 1 && !closing ? 'visible' : 'hidden'
+      },
+    })
+    zoomRef.current = zoom
+
     const enter = () => {
       if (disposed || closing) return
       source.style.visibility = 'hidden'
@@ -73,6 +82,7 @@ export default function ImageModal({ image, onDismiss }) {
 
     closeAction.current = () => {
       if (closing || disposed) return
+      zoom.destroy()
       closing = true
       download.style.visibility = 'hidden'
       const currentTransform = getComputedStyle(preview).transform
@@ -100,6 +110,7 @@ export default function ImageModal({ image, onDismiss }) {
     const onResize = () => {
       if (closing) return
       entrance?.cancel()
+      zoom.reset()
       if (preview.naturalWidth) {
         positionDownload()
         download.style.visibility = 'visible'
@@ -109,6 +120,8 @@ export default function ImageModal({ image, onDismiss }) {
 
     return () => {
       disposed = true
+      zoom.destroy()
+      zoomRef.current = null
       entrance?.cancel()
       exit?.cancel()
       fade?.cancel()
@@ -144,22 +157,8 @@ export default function ImageModal({ image, onDismiss }) {
         type="button"
         className="image-modal-dismiss"
         aria-label="Close image preview"
-        onPointerDown={event => {
-          if (event.isPrimary) {
-            gestureRef.current = { x: event.clientX, y: event.clientY, moved: false }
-          } else {
-            gestureRef.current.moved = true
-          }
-        }}
-        onPointerMove={event => {
-          const gesture = gestureRef.current
-          if (Math.hypot(event.clientX - gesture.x, event.clientY - gesture.y) > 5) {
-            gesture.moved = true
-          }
-        }}
-        onPointerCancel={() => { gestureRef.current.moved = true }}
         onClick={event => {
-          if (event.detail === 0 || !gestureRef.current.moved) closeAction.current()
+          if (event.detail === 0 || !zoomRef.current?.moved) closeAction.current()
         }}
       >
         <img ref={previewRef} className="image-modal-preview" src={image.src} alt={image.alt} draggable={false} />

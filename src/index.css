@@ -98,10 +98,14 @@ textarea {
   max-height: calc(100dvh - 96px - env(safe-area-inset-bottom));
   object-fit: contain;
   transform: translate(-50%, -50%);
-  touch-action: manipulation;
+  touch-action: none;
   user-select: none;
   -webkit-user-drag: none;
   cursor: zoom-out;
+}
+
+.image-modal-preview[data-zoomed="true"] {
+  cursor: grab;
 }
 
 .image-modal-download {
@@ -119,6 +123,7 @@ textarea {
   padding: 0;
   border: 0;
   background: transparent;
+  touch-action: none;
   cursor: zoom-out;
 }
 

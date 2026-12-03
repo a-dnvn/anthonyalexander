@@ -49,8 +49,8 @@ export default function App() {
             <Styles onHomeClick={playHomeSound} />
           </ContentRoute>
         } />
-        <Route path="/optical" element={
-          <ContentRoute path="/optical" title="Optical Alignment | Anthony Alexander">
+        <Route path="/optic" element={
+          <ContentRoute path="/optic" title="Optical Alignment | Anthony Alexander">
             <Optical onHomeClick={playHomeSound} />
           </ContentRoute>
         } />
