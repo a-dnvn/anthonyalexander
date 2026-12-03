@@ -98,14 +98,10 @@ textarea {
   max-height: calc(100dvh - 96px - env(safe-area-inset-bottom));
   object-fit: contain;
   transform: translate(-50%, -50%);
-  touch-action: none;
+  touch-action: manipulation;
   user-select: none;
   -webkit-user-drag: none;
-  cursor: grab;
-}
-
-.image-modal-preview[data-dragging="true"] {
-  cursor: grabbing;
+  cursor: zoom-out;
 }
 
 .image-modal-download {
@@ -145,7 +141,7 @@ textarea {
 
 @media (min-width: 768px) {
   .image-modal-preview {
-    max-width: calc(100% - 96px);
-    max-height: calc(100dvh - 96px);
+    max-width: min(calc(100% - 96px), 960px);
+    max-height: min(calc(100dvh - 96px), 640px);
   }
 }

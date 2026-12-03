@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router'
 import homeSound from './assets/audio/sublime-sound-2.mp3'
 import Home from './pages/Home.jsx'
 import Styles from './pages/Styles.jsx'
+import Optical from './pages/Optical.jsx'
 
 function Page({ title, children }) {
   useLayoutEffect(() => {
@@ -12,16 +13,16 @@ function Page({ title, children }) {
   return children
 }
 
-function StylesRoute({ onHomeClick }) {
+function ContentRoute({ path, title, children }) {
   const { pathname, search, hash } = useLocation()
 
-  if (pathname !== '/styles') {
-    return <Navigate to={{ pathname: '/styles', search, hash }} replace />
+  if (pathname !== path) {
+    return <Navigate to={{ pathname: path, search, hash }} replace />
   }
 
   return (
-    <Page title="POPULAR DESIGN TRENDS OF 2026 | Anthony Alexander">
-      <Styles onHomeClick={onHomeClick} />
+    <Page title={title}>
+      {children}
     </Page>
   )
 }
@@ -43,7 +44,16 @@ export default function App() {
       <audio ref={audioRef} src={homeSound} preload="auto" hidden />
       <Routes>
         <Route path="/" element={<Page title="Anthony Alexander"><Home /></Page>} />
-        <Route path="/styles" element={<StylesRoute onHomeClick={playHomeSound} />} />
+        <Route path="/styles" element={
+          <ContentRoute path="/styles" title="POPULAR DESIGN TRENDS OF 2026 | Anthony Alexander">
+            <Styles onHomeClick={playHomeSound} />
+          </ContentRoute>
+        } />
+        <Route path="/optical" element={
+          <ContentRoute path="/optical" title="Optical Alignment | Anthony Alexander">
+            <Optical onHomeClick={playHomeSound} />
+          </ContentRoute>
+        } />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>

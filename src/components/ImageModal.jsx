@@ -12,6 +12,7 @@ export default function ImageModal({ image, onDismiss }) {
   const dismissRef = useRef(null)
   const downloadRef = useRef(null)
   const closeAction = useRef(() => {})
+  const gestureRef = useRef({ x: 0, y: 0, moved: false })
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current
@@ -40,30 +41,11 @@ export default function ImageModal({ image, onDismiss }) {
     let exit
     let disposed = false
     let closing = false
-    let drag = null
-    let dragFrame = 0
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
     const positionDownload = () => {
       download.style.right = `max(14px, env(safe-area-inset-right), ${(dialog.clientWidth - preview.offsetWidth) / 2}px)`
       download.style.top = `${(dialog.clientHeight + preview.offsetHeight) / 2 + 12}px`
-    }
-
-    const renderDrag = () => {
-      dragFrame = 0
-      if (!drag?.moved) return
-      const distance = Math.hypot(drag.dx, drag.dy)
-      preview.style.transform = `translate(${drag.dx}px, ${drag.dy}px) ${drag.baseTransform}`
-      backdrop.style.opacity = String(drag.baseOpacity * (1 - Math.min(distance / drag.fadeDistance, 0.75)))
-    }
-
-    const releaseDrag = () => {
-      const pointerId = drag?.id
-      drag = null
-      delete preview.dataset.dragging
-      if (pointerId !== undefined && preview.hasPointerCapture(pointerId)) {
-        preview.releasePointerCapture(pointerId)
-      }
     }
 
     const transformFrom = rect => {
@@ -85,15 +67,12 @@ export default function ImageModal({ image, onDismiss }) {
       fade = backdrop.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reducedMotion.matches ? 0 : 220 })
       positionDownload()
       entrance.finished.then(() => {
-        if (!disposed && !closing && !drag?.moved) download.style.visibility = 'visible'
+        if (!disposed && !closing) download.style.visibility = 'visible'
       }).catch(() => {})
     }
 
     closeAction.current = () => {
       if (closing || disposed) return
-      cancelAnimationFrame(dragFrame)
-      renderDrag()
-      releaseDrag()
       closing = true
       download.style.visibility = 'hidden'
       const currentTransform = getComputedStyle(preview).transform
@@ -118,69 +97,14 @@ export default function ImageModal({ image, onDismiss }) {
     if (preview.complete && preview.naturalWidth) enter()
     else preview.addEventListener('load', enter, { once: true })
 
-    const onPointerDown = event => {
-      if (closing || drag || !event.isPrimary || event.button !== 0 || !preview.naturalWidth) return
-      drag = {
-        id: event.pointerId,
-        x: event.clientX,
-        y: event.clientY,
-        dx: 0,
-        dy: 0,
-        moved: false,
-        fadeDistance: Math.max(1, Math.min(dialog.clientWidth, dialog.clientHeight) * 0.75),
-      }
-      preview.setPointerCapture(event.pointerId)
-    }
-
-    const onPointerMove = event => {
-      if (drag?.id !== event.pointerId || closing) return
-      drag.dx = event.clientX - drag.x
-      drag.dy = event.clientY - drag.y
-      if (!drag.moved) {
-        if (Math.hypot(drag.dx, drag.dy) < 5) return
-        // Take over from an unfinished opening animation without jumping.
-        drag.baseTransform = getComputedStyle(preview).transform
-        drag.baseOpacity = Number(getComputedStyle(backdrop).opacity)
-        entrance?.cancel()
-        fade?.cancel()
-        preview.style.transform = drag.baseTransform
-        backdrop.style.opacity = String(drag.baseOpacity)
-        preview.style.willChange = 'transform'
-        backdrop.style.willChange = 'opacity'
-        preview.dataset.dragging = 'true'
-        download.style.visibility = 'hidden'
-        drag.moved = true
-      }
-      if (!dragFrame) dragFrame = requestAnimationFrame(renderDrag)
-    }
-
-    const onPointerEnd = event => {
-      if (drag?.id !== event.pointerId) return
-      if (drag.moved) closeAction.current()
-      else releaseDrag()
-    }
-
-    const onBlur = () => {
-      if (drag?.moved) closeAction.current()
-      else releaseDrag()
-    }
-
     const onResize = () => {
-      if (drag?.moved) closeAction.current()
-      else if (!closing) {
-        entrance?.cancel()
-        if (preview.naturalWidth) {
-          positionDownload()
-          download.style.visibility = 'visible'
-        }
+      if (closing) return
+      entrance?.cancel()
+      if (preview.naturalWidth) {
+        positionDownload()
+        download.style.visibility = 'visible'
       }
     }
-    preview.addEventListener('pointerdown', onPointerDown)
-    preview.addEventListener('pointermove', onPointerMove)
-    preview.addEventListener('pointerup', onPointerEnd)
-    preview.addEventListener('pointercancel', onPointerEnd)
-    preview.addEventListener('lostpointercapture', onPointerEnd)
-    window.addEventListener('blur', onBlur)
     window.addEventListener('resize', onResize)
 
     return () => {
@@ -188,15 +112,7 @@ export default function ImageModal({ image, onDismiss }) {
       entrance?.cancel()
       exit?.cancel()
       fade?.cancel()
-      cancelAnimationFrame(dragFrame)
-      releaseDrag()
-      preview.removeEventListener('pointerdown', onPointerDown)
-      preview.removeEventListener('pointermove', onPointerMove)
-      preview.removeEventListener('pointerup', onPointerEnd)
-      preview.removeEventListener('pointercancel', onPointerEnd)
-      preview.removeEventListener('lostpointercapture', onPointerEnd)
       preview.removeEventListener('load', enter)
-      window.removeEventListener('blur', onBlur)
       window.removeEventListener('resize', onResize)
       source.style.visibility = sourceVisibility
       root.style.overflow = previous.rootOverflow
@@ -228,7 +144,23 @@ export default function ImageModal({ image, onDismiss }) {
         type="button"
         className="image-modal-dismiss"
         aria-label="Close image preview"
-        onClick={() => closeAction.current()}
+        onPointerDown={event => {
+          if (event.isPrimary) {
+            gestureRef.current = { x: event.clientX, y: event.clientY, moved: false }
+          } else {
+            gestureRef.current.moved = true
+          }
+        }}
+        onPointerMove={event => {
+          const gesture = gestureRef.current
+          if (Math.hypot(event.clientX - gesture.x, event.clientY - gesture.y) > 5) {
+            gesture.moved = true
+          }
+        }}
+        onPointerCancel={() => { gestureRef.current.moved = true }}
+        onClick={event => {
+          if (event.detail === 0 || !gestureRef.current.moved) closeAction.current()
+        }}
       >
         <img ref={previewRef} className="image-modal-preview" src={image.src} alt={image.alt} draggable={false} />
       </button>
