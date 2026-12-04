@@ -54,7 +54,7 @@ export default function Optical({ onHomeClick }) {
   const dismissImage = useCallback(() => setSelectedImage(null), [])
 
   return (
-    <main className="box-border min-h-dvh bg-[#f7f7f2] p-6 pb-24 text-black md:p-12 md:pb-32">
+    <main className="info-page box-border min-h-dvh bg-[#f7f7f2] p-6 pb-24 text-black md:p-12 md:pb-32">
       <Link
         to="/"
         onClick={onHomeClick}
@@ -70,7 +70,7 @@ export default function Optical({ onHomeClick }) {
           <h2 id={principle.id} className="m-0 text-2xl font-normal md:text-3xl">
             {index + 1}. {principle.title.toUpperCase()}
           </h2>
-          <p className="mt-4 mb-6 font-serif text-xl leading-[normal]">
+          <p className="mt-4 mb-6 max-w-[65ch] font-serif text-xl leading-[normal]">
             {principle.body}
           </p>
           <button

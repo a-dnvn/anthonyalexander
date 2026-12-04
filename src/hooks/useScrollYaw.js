@@ -8,6 +8,7 @@ export default function useScrollYaw() {
     const images = [...row.querySelectorAll('img')]
     const visible = new Set()
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const desktopGallery = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)')
     let frame = 0
     let angle = 0
     let speed = 0
@@ -63,7 +64,7 @@ export default function useScrollYaw() {
     }
 
     const onScroll = () => {
-      if (reducedMotion.matches || document.hidden) return reset()
+      if (reducedMotion.matches || desktopGallery.matches || document.hidden) return reset()
       const now = performance.now()
       const elapsed = lastScrollTime ? Math.max(8, now - lastScrollTime) : 16.67
       speed = (row.scrollLeft - previousScroll) * 1000 / elapsed
@@ -78,12 +79,14 @@ export default function useScrollYaw() {
 
     row.addEventListener('scroll', onScroll, { passive: true })
     reducedMotion.addEventListener('change', reset)
+    desktopGallery.addEventListener('change', reset)
     document.addEventListener('visibilitychange', onVisibilityChange)
     return () => {
       reset()
       observer.disconnect()
       row.removeEventListener('scroll', onScroll)
       reducedMotion.removeEventListener('change', reset)
+      desktopGallery.removeEventListener('change', reset)
       document.removeEventListener('visibilitychange', onVisibilityChange)
     }
   }, [])

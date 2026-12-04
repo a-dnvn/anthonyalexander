@@ -145,8 +145,105 @@ textarea {
 }
 
 @media (min-width: 768px) {
+  .info-page {
+    --info-page-gutter: max(64px, calc((100vw - 1040px) / 2));
+    padding-inline: var(--info-page-gutter);
+  }
+
+  .info-gallery {
+    margin-inline: calc(-1 * var(--info-page-gutter));
+  }
+
+  .info-gallery-track {
+    padding-left: var(--info-page-gutter);
+  }
+
   .image-modal-preview {
     max-width: min(calc(100% - 96px), 960px);
     max-height: min(calc(100dvh - 96px), 640px);
+  }
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .info-gallery-frame {
+    position: relative;
+  }
+
+  .info-gallery-frame::before,
+  .info-gallery-frame::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 16px;
+    z-index: 2;
+    width: 32px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+
+  .info-gallery-frame::before {
+    left: 0;
+    background: linear-gradient(to right, #f7f7f2, transparent);
+  }
+
+  .info-gallery-frame::after {
+    right: 0;
+    background: linear-gradient(to left, #f7f7f2, transparent);
+  }
+
+  .info-gallery-frame[data-overflow-left="true"]::before,
+  .info-gallery-frame[data-overflow-right="true"]::after {
+    opacity: 1;
+  }
+
+  .info-gallery {
+    margin-inline: 0;
+    scrollbar-width: thin;
+    scrollbar-color: #000 transparent;
+  }
+
+  .info-gallery-track {
+    box-sizing: border-box;
+    min-height: 306px;
+    align-items: flex-start;
+    padding-inline: 0;
+  }
+
+  .info-gallery .gallery-image-button {
+    position: relative;
+    width: calc(var(--image-ratio) * 200px);
+    height: 200px;
+    transform-origin: center top;
+    transition: transform 200ms ease-in-out;
+  }
+
+  .info-gallery .gallery-image-button img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .info-gallery .gallery-image-button[data-side="before"] {
+    transform: translateX(calc(-1 * var(--gallery-shift)));
+  }
+
+  .info-gallery .gallery-image-button[data-side="after"] {
+    transform: translateX(var(--gallery-shift));
+  }
+
+  .info-gallery .gallery-image-button[data-active="true"] {
+    z-index: 1;
+    transform: scale(calc(290 / 200));
+  }
+
+  .info-gallery .gallery-image-button:first-child {
+    transform-origin: left top;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .info-gallery .gallery-image-button {
+    transition: none;
   }
 }
