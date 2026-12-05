@@ -39,6 +39,74 @@
 @theme {
   --font-sans: "Neue Haas Grotesk Text", Arial, sans-serif;
   --font-serif: "Nimbus Roman No9 L", Georgia, serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("./assets/fonts/IBMPlexMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.prompt-box {
+  position: relative;
+  max-width: 960px;
+  border-radius: 8px;
+  background: #eeeee9;
+  color: #333;
+}
+
+.prompt-copy {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #73736c;
+  cursor: pointer;
+}
+
+.prompt-copy:hover {
+  background: #e1e1db;
+  color: #333;
+}
+
+.prompt-copy:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.prompt-copy-status {
+  display: block;
+  padding: 0 24px 20px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+
+.prompt-copy-status:empty {
+  display: none;
+}
+
+.prompt-box pre {
+  margin: 0;
+  padding: 48px 24px 24px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.prompt-box code {
+  font: inherit;
 }
 
 body {

@@ -4,6 +4,7 @@ import homeSound from './assets/audio/sublime-sound-2.mp3'
 import Home from './pages/Home.jsx'
 import Styles from './pages/Styles.jsx'
 import Optical from './pages/Optical.jsx'
+import Spotify from './pages/Spotify.jsx'
 
 function Page({ title, children }) {
   useLayoutEffect(() => {
@@ -52,6 +53,11 @@ export default function App() {
         <Route path="/optic" element={
           <ContentRoute path="/optic" title="Optical Alignment | Anthony Alexander">
             <Optical onHomeClick={playHomeSound} />
+          </ContentRoute>
+        } />
+        <Route path="/spotify" element={
+          <ContentRoute path="/spotify" title="Spotify Wrapped Animation | Anthony Alexander">
+            <Spotify onHomeClick={playHomeSound} />
           </ContentRoute>
         } />
         <Route path="*" element={<Navigate to="/" replace />} />
