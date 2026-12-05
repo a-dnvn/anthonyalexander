@@ -5,6 +5,14 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 
 @font-face {
+  font-family: "Neue Haas Grotesk Display";
+  src: url("./assets/fonts/NeueHaasGrotDisp-45Light-Trial.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Neue Haas Grotesk Text";
   src: url("./assets/fonts/NeueHaasGrotText-55Roman-Trial.otf") format("opentype");
   font-weight: 400;
@@ -38,6 +46,7 @@
 
 @theme {
   --font-sans: "Neue Haas Grotesk Text", Arial, sans-serif;
+  --font-display: "Neue Haas Grotesk Display", Arial, sans-serif;
   --font-serif: "Nimbus Roman No9 L", Georgia, serif;
   --font-mono: "IBM Plex Mono", monospace;
 }
