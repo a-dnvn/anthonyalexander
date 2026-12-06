@@ -32,7 +32,7 @@ function TrendSection({ trend, number, onSelect }) {
             className="info-gallery-track flex w-max gap-4 py-2 pl-6"
             style={{ '--gallery-shift': activeImage ? `${activeImage.width / activeImage.height * (activeIndex === 0 ? 90 : 45)}px` : '0px' }}
           >
-            {trend.images.map(({ src, alt, width, height }, index) => (
+            {trend.images.map(({ src, srcSet, alt, width, height }, index) => (
               <button
                 key={src}
                 type="button"
@@ -54,6 +54,8 @@ function TrendSection({ trend, number, onSelect }) {
               >
                 <img
                   src={src}
+                  srcSet={srcSet}
+                  sizes={srcSet ? `(min-width: 1024px) and (hover: hover) and (pointer: fine) ${Math.ceil(290 * width / height)}px, (min-width: 768px) ${Math.ceil(440 * width / height)}px, ${Math.ceil(320 * width / height)}px` : undefined}
                   alt={alt}
                   width={width}
                   height={height}

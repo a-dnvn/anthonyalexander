@@ -22,6 +22,20 @@ export const designTrends = [
     ],
   },
   {
+    id: 'digital-cubism',
+    title: 'Digital Cubism',
+    description: 'Cut-up photographs, angular faces, and exaggerated proportions. Rooted in early 20th-century Cubism, this approach rebuilds people from geometric photo fragments, with artists such as Tyler Upchurch bringing it into sports and pop-culture illustration.',
+    images: [
+      { src: '/references/digital-cubism/bing-bong.webp', srcSet: '/references/digital-cubism/bing-bong-thumb.webp 503w, /references/digital-cubism/bing-bong.webp 1257w', width: 1257, height: 1600, alt: 'An angular New York basketball player against a bright red background' },
+      { src: '/references/digital-cubism/merged-faces.jpeg', srcSet: '/references/digital-cubism/merged-faces-thumb.webp 512w, /references/digital-cubism/merged-faces.jpeg 720w', width: 720, height: 900, alt: 'Three faces joined into a single geometric portrait against pale blue' },
+      { src: '/references/digital-cubism/shai.webp', srcSet: '/references/digital-cubism/shai-thumb.webp 503w, /references/digital-cubism/shai.webp 1257w', width: 1257, height: 1600, alt: 'A basketball player with an enlarged ball and hand, a blue jersey, and yellow shoes' },
+      { src: '/references/digital-cubism/faceted-portrait.webp', srcSet: '/references/digital-cubism/faceted-portrait-thumb.webp 360w, /references/digital-cubism/faceted-portrait.webp 901w', width: 901, height: 1600, alt: 'A faceted portrait of a woman smoking in a sharply cut black suit' },
+      { src: '/references/digital-cubism/backrooms.webp', srcSet: '/references/digital-cubism/backrooms-thumb.webp 539w, /references/digital-cubism/backrooms.webp 736w', width: 736, height: 874, alt: 'A distorted figure in a lavender shirt fills a yellow room with a fallen chair' },
+      { src: '/references/digital-cubism/basketball-faces.jpeg', srcSet: '/references/digital-cubism/basketball-faces-thumb.webp 512w, /references/digital-cubism/basketball-faces.jpeg 733w', width: 733, height: 916, alt: 'Four basketball portraits with rearranged facial features and lime-green doodles' },
+      { src: '/references/digital-cubism/kiss-my-art.webp', srcSet: '/references/digital-cubism/kiss-my-art-thumb.webp 480w, /references/digital-cubism/kiss-my-art.webp 736w', width: 736, height: 981, alt: 'A seated figure with oversized shoes and hands reads Kiss My Art against yellow' },
+    ],
+  },
+  {
     id: 'hyperbloom',
     title: 'Hyperbloom',
     description: 'Hazy florals, soft gradients, and dreamy pastel blurs. Born from digitally amplified macro photography and soft-focus trends, this style pushes natural botanicals into vivid, hyper-saturated color fields.',
