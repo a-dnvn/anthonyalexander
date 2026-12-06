@@ -92,6 +92,20 @@ export const designTrends = [
     ],
   },
   {
+    id: 'cutemorphism',
+    title: 'Cutemorphism',
+    description: 'Rounded characters, oversized eyes, and soft, toy-like textures. The look draws on Japanese kawaii culture and designer toys. It has gained visibility through AI mascots, including Jolly for Meta’s Muse and the characters used for OpenAI’s Dots.',
+    images: [
+      { src: '/references/cutemorphism/crazy-botanical-garden.jpeg', srcSet: '/references/cutemorphism/crazy-botanical-garden-thumb.webp 479w, /references/cutemorphism/crazy-botanical-garden.jpeg 736w', width: 736, height: 983, alt: 'A fuzzy one-eyed flower in a blue watering-can character against bright pink' },
+      { src: '/references/cutemorphism/blue-laptop-character.webp', srcSet: '/references/cutemorphism/blue-laptop-character-thumb.webp 359w, /references/cutemorphism/blue-laptop-character.webp 736w', width: 736, height: 1313, alt: 'A blue furry character with long ears holds a yellow laptop' },
+      { src: '/references/cutemorphism/helen.webp', srcSet: '/references/cutemorphism/helen-thumb.webp 353w, /references/cutemorphism/helen.webp 736w', width: 736, height: 1333, alt: 'A pink character with large green eyes and a flowered skirt beneath Helen lettering' },
+      { src: '/references/cutemorphism/dont-play-with-fire.webp', srcSet: '/references/cutemorphism/dont-play-with-fire-thumb.webp 452w, /references/cutemorphism/dont-play-with-fire.webp 736w', width: 736, height: 1041, alt: 'An orange plush flame with large eyes beside a smoking match on a safety poster' },
+      { src: '/references/cutemorphism/skateboarding-flame.webp', srcSet: '/references/cutemorphism/skateboarding-flame-thumb.webp 480w, /references/cutemorphism/skateboarding-flame.webp 736w', width: 736, height: 981, alt: 'A yellow flame character rides a skateboard through clouds' },
+      { src: '/references/cutemorphism/pastel-characters.webp', srcSet: '/references/cutemorphism/pastel-characters-thumb.webp 512w, /references/cutemorphism/pastel-characters.webp 736w', width: 736, height: 920, alt: 'Three rounded yellow, pink, and green shapes with googly eyes lean together' },
+      { src: '/references/cutemorphism/sticky-monster-lab.webp', srcSet: '/references/cutemorphism/sticky-monster-lab-thumb.webp 534w, /references/cutemorphism/sticky-monster-lab.webp 564w', width: 564, height: 676, alt: 'Purple and blue rounded characters sit together on a peach background' },
+    ],
+  },
+  {
     id: 'blotch',
     title: 'Blotch',
     description: 'Heavy ink bleeds, soft-edged stains, and pooling letterforms. Inspired by physical printing mishaps and wet ink soaking into paper, this tactile typography style embraces organic, unpredictable textures.',
