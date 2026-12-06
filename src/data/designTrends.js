@@ -120,6 +120,20 @@ export const designTrends = [
     ],
   },
   {
+    id: 'tactile-design',
+    title: 'Tactile Design',
+    description: 'Moulded type, embossed surfaces, and visible folds and seams. Drawing on sculpture, model-making, and print techniques, this approach uses photographed materials or 3D renders to give lettering and images the texture and depth of physical objects.',
+    images: [
+      { src: '/references/tactile-design/alter-ego.webp', srcSet: '/references/tactile-design/alter-ego-thumb.webp 452w, /references/tactile-design/alter-ego.webp 735w', width: 735, height: 1041, alt: 'Black Alter Ego lettering beneath clear stretched plastic on a red poster' },
+      { src: '/references/tactile-design/blue-tape-chair.webp', srcSet: '/references/tactile-design/blue-tape-chair-thumb.webp 452w, /references/tactile-design/blue-tape-chair.webp 735w', width: 735, height: 1041, alt: 'A chair made from overlapping blue tape beneath The Power of Simplicity lettering' },
+      { src: '/references/tactile-design/inflatable-sopro.webp', srcSet: '/references/tactile-design/inflatable-sopro-thumb.webp 437w, /references/tactile-design/inflatable-sopro.webp 736w', width: 736, height: 1079, alt: 'A white inflated fabric form with visible seams over heavy black lettering' },
+      { src: '/references/tactile-design/soda.jpeg', srcSet: '/references/tactile-design/soda-thumb.webp 535w, /references/tactile-design/soda.jpeg 735w', width: 735, height: 880, alt: 'Soda lettering pressed into a wet orange surface covered in small droplets' },
+      { src: '/references/tactile-design/clay-lettering.webp', srcSet: '/references/tactile-design/clay-lettering-thumb.webp 450w, /references/tactile-design/clay-lettering.webp 564w', width: 564, height: 803, alt: 'Colourful moulded clay letters and a skull arranged on a magazine cover' },
+      { src: '/references/tactile-design/embossed-ridges.jpeg', srcSet: '/references/tactile-design/embossed-ridges-thumb.webp 512w, /references/tactile-design/embossed-ridges.jpeg 736w', width: 736, height: 920, alt: 'Raised parallel curves on a speckled grey surface beside orange lettering' },
+      { src: '/references/tactile-design/interface.jpeg', srcSet: '/references/tactile-design/interface-thumb.webp 427w, /references/tactile-design/interface.jpeg 736w', width: 736, height: 1104, alt: 'Raised and indented silver letterforms on a metallic sheet framed by white' },
+    ],
+  },
+  {
     id: 'kitsch',
     title: 'Kitsch',
     description: 'Plastic tchotchkes, clashing patterns, and garish colors. Born from 19th-century mass-produced art, this style deliberately embraces cheesy, overly sentimental, and "bad taste" pop culture as a playful rejection of high-art snobbery.',
